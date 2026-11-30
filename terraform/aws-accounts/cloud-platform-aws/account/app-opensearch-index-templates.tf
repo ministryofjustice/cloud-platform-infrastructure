@@ -86,6 +86,26 @@ resource "opensearch_index_template" "live_ipamd" {
 EOF
 }
 
+resource "opensearch_index_template" "live_aws_routed_eni" {
+  provider = opensearch.app_logs
+  name     = "live_aws_routed_eni"
+  body     = <<EOF
+{
+  "index_patterns": [
+    "live_aws_routed_eni-*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+EOF
+}
+
 
 resource "opensearch_index_template" "manager_kubernetes_cluster" {
   provider = opensearch.app_logs
@@ -155,6 +175,26 @@ resource "opensearch_index_template" "manager_ipamd" {
 {
   "index_patterns": [
     "manager_ipamd-*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+EOF
+}
+
+resource "opensearch_index_template" "manager_aws_routed_eni" {
+  provider = opensearch.app_logs
+  name     = "manager_aws_routed_eni"
+  body     = <<EOF
+{
+  "index_patterns": [
+    "manager_aws_routed_eni-*"
   ],
   "template": {
     "settings": {
