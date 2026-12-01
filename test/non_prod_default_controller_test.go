@@ -125,8 +125,8 @@ var _ = Describe("default-non-prod-ingress-controllers", Serial, func() {
 				if !strings.Contains(applyErr.Error(), "validate.nginx.ingress.kubernetes.io") {
 					failures = append(failures, fmt.Sprintf("Expected error to contain 'validate.nginx.ingress.kubernetes.io', got: %s", applyErr.Error()))
 				}
-				if !strings.Contains(applyErr.Error(), "pcre_compile() failed") {
-					failures = append(failures, fmt.Sprintf("Expected error to contain 'pcre_compile() failed', got: %s", applyErr.Error()))
+				if !nginxRegexCompileError.MatchString(applyErr.Error()) {
+					failures = append(failures, fmt.Sprintf("Expected error to match %q, got: %s", nginxRegexCompileError.String(), applyErr.Error()))
 				}
 			}
 

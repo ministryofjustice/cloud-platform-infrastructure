@@ -3,6 +3,7 @@ package integration_tests
 import (
 	"fmt"
 	"os"
+	"regexp"
 	"strings"
 	"time"
 
@@ -15,6 +16,11 @@ import (
 	"github.com/ministryofjustice/cloud-platform-infrastructure/test/helpers"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
+
+// nginxRegexCompileError matches the nginx -t error for an invalid regex path.
+// nginx built with PCRE reports "pcre_compile() failed", and with PCRE2 (the
+// Chainguard ingress-nginx images) "pcre2_compile() failed".
+var nginxRegexCompileError = regexp.MustCompile(`pcre2?_compile\(\) failed`)
 
 var _ = Describe("ingress-controllers", Serial, func() {
 	var (
@@ -121,8 +127,8 @@ var _ = Describe("ingress-controllers", Serial, func() {
 				if !strings.Contains(applyErr.Error(), "validate.nginx.ingress.kubernetes.io") {
 					failures = append(failures, fmt.Sprintf("Expected error to contain 'validate.nginx.ingress.kubernetes.io', got: %s", applyErr.Error()))
 				}
-				if !strings.Contains(applyErr.Error(), "pcre_compile() failed") {
-					failures = append(failures, fmt.Sprintf("Expected error to contain 'pcre_compile() failed', got: %s", applyErr.Error()))
+				if !nginxRegexCompileError.MatchString(applyErr.Error()) {
+					failures = append(failures, fmt.Sprintf("Expected error to match %q, got: %s", nginxRegexCompileError.String(), applyErr.Error()))
 				}
 			}
 
