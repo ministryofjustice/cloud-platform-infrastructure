@@ -29,7 +29,7 @@ module "ingress_controllers_laa" {
 }
 
 module "internal_laa_ingress_controllers_validator" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-validation-controller?ref=0.2.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-validation-controller?ref=0.1.0"
   count  = terraform.workspace == "live" ? 1 : 0
 
   replica_count      = "3"
@@ -39,8 +39,8 @@ module "internal_laa_ingress_controllers_validator" {
   cluster            = terraform.workspace
   validator_registry = "754256621582.dkr.ecr.eu-west-2.amazonaws.com"
   validator_image    = "webops/cloud-platform-terraform-ingress-validation-controller"
-  validator_tag      = "7cc888ab5add80f12f3bfb6ca25a8699200ecf4c"
-  validator_digest   = "sha256:6ea0cfcca67b80d3bb43d29dcc07ecbd42cb7d738a7834bfe8844c13e96a6dff"
+  validator_tag      = "ff3f53388052256d48606739aaa65092c234f1c8"
+  validator_digest   = "sha256:86586f2105b2d5c57e0c0c45e2216f6ad666992402122455138402c6e1d6caeb"
 
   default_tags = local.default_tags
 
