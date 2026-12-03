@@ -45,6 +45,23 @@ resource "aws_ssm_parameter" "chainguard_registry_credentials" {
   }
 }
 
+# Lets the ingress validation controller's GitHub Actions role (created by
+# module.ecr_credentials_ingress_validator in ecr.tf) read the Chainguard
+# credential, so its image build can pull the Chainguard base image.
+resource "aws_iam_role_policy" "ingress_validator_ci_chainguard_read" {
+  name = "read-chainguard-registry-credentials"
+  role = "cloud-platform-ecr-61a2a48bf562a510-github"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["ssm:GetParameter"]
+      Resource = aws_ssm_parameter.chainguard_registry_credentials.arn
+    }]
+  })
+}
+
 # SSM parameter for DockerHub registry credentials
 resource "aws_ssm_parameter" "dockerhub_credentials" {
   name        = "/cloud-platform/infrastructure/account/dockerhub_credentials"
