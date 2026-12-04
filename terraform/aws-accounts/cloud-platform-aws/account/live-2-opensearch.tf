@@ -276,6 +276,7 @@ resource "elasticsearch_opensearch_role" "fluent_bit_live_2_app_logs" {
       "live-2_kubernetes_ingress-*",
       "live-2_eventrouter-*",
       "live-2_ipamd-*",
+      "live-2_aws_routed_eni-*",
     ]
     allowed_actions = ["index", "create_index"]
   }
@@ -582,6 +583,26 @@ resource "opensearch_index_template" "live_2_ipamd" {
 {
   "index_patterns": [
     "live-2_ipamd-*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "number_of_shards": "1",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+EOF
+}
+
+resource "opensearch_index_template" "live_2_aws_routed_eni" {
+  provider = opensearch.app_logs_live_2
+  name     = "live_2_aws_routed_eni"
+  body     = <<EOF
+{
+  "index_patterns": [
+    "live-2_aws_routed_eni-*"
   ],
   "template": {
     "settings": {
