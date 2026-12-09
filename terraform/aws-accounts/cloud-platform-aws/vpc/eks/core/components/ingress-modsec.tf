@@ -32,12 +32,14 @@ module "modsec_ingress_controllers_v1" {
 }
 
 module "modsec_ingress_controllers_validator" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-validation-controller?ref=0.1.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-validation-controller?ref=0.1.1"
 
   replica_count      = "3"
   controller_name    = "modsec"
   memory_requests    = "2Gi"
   memory_limits      = "4Gi"
+  cpu_requests       = terraform.workspace == "live" ? "1" : "100m"
+  cpu_limits         = terraform.workspace == "live" ? "3" : "500m"
   cluster            = terraform.workspace
   enable_modsec      = true
   enable_owasp       = true
