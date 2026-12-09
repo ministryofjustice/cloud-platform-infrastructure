@@ -1,5 +1,5 @@
 module "ingress_controllers_laa" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-controller?ref=3.5.2"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-controller?ref=3.5.3"
 
   count = terraform.workspace == "live" ? 1 : 0
 
