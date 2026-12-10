@@ -31,6 +31,8 @@ module "default_ingress_controllers_validator" {
   controller_name    = "default"
   memory_requests    = "3Gi"
   memory_limits      = "4Gi"
+  cpu_requests       = "3"
+  cpu_limits         = "6"
   cluster            = terraform.workspace
   validator_registry = "754256621582.dkr.ecr.eu-west-2.amazonaws.com"
   validator_image    = "webops/cloud-platform-terraform-ingress-validation-controller"

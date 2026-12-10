@@ -35,13 +35,15 @@ module "non_prod_modsec_ingress_controllers_v1" {
 }
 
 module "modsec_non_prod_ingress_controllers_validator" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-validation-controller?ref=0.1.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-validation-controller?ref=0.1.1"
   count  = terraform.workspace == "live" ? 1 : 0
 
   replica_count      = "3"
   controller_name    = "modsec-non-prod"
   memory_requests    = "2Gi"
   memory_limits      = "4Gi"
+  cpu_requests       = "300m"
+  cpu_limits         = "1"
   cluster            = terraform.workspace
   enable_modsec      = true
   enable_owasp       = true

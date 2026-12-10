@@ -30,12 +30,14 @@ module "ingress_controllers_internal" {
 }
 
 module "internal_ingress_controllers_validator" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-validation-controller?ref=0.1.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-ingress-validation-controller?ref=0.1.1"
 
   replica_count      = "3"
   controller_name    = "internal"
   memory_requests    = "2Gi"
   memory_limits      = "4Gi"
+  cpu_requests       = "100m"
+  cpu_limits         = "500m"
   cluster            = terraform.workspace
   validator_registry = "754256621582.dkr.ecr.eu-west-2.amazonaws.com"
   validator_image    = "webops/cloud-platform-terraform-ingress-validation-controller"
