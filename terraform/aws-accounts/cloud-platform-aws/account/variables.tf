@@ -111,6 +111,8 @@ variable "index_pattern_live_app_logs" {
     "manager_concourse-*",
     "live_ipamd-*",
     "manager_ipamd-*",
+    "live_aws_routed_eni-*",
+    "manager_aws_routed_eni-*",
   ]
   description = "Pattern created in Kibana, policy will apply to matching new indices"
   type        = list(string)
@@ -122,6 +124,7 @@ variable "index_pattern_live_2_app_logs" {
     "live-2_kubernetes_ingress*",
     "live-2_eventrouter*",
     "live-2_ipamd-*",
+    "live-2_aws_routed_eni-*",
   ]
   description = "Pattern created in Kibana, policy will apply to matching new indices"
   type        = list(string)
