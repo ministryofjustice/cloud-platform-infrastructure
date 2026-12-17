@@ -413,3 +413,16 @@ module "aws_eks_addons" {
   addon_kube_proxy_version      = "v1.35.3-eksbuild.62"
   addon_guardduty_agent_version = "v1.17.1-eksbuild.2"
 }
+
+##############################
+# GitHub Actions Permissions #
+##############################
+module "kube_scale_live" {
+  source = "github.com/ministryofjustice/cloud-platform-terraform-aws-sso//modules/github-actions-cluster-permissions?ref=kube-scale-cluster-access"
+
+  providers = {
+    kubernetes = kubernetes
+  }
+
+  cluster_name = terraform.workspace
+  role_arn     
