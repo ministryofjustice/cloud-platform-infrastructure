@@ -425,4 +425,5 @@ module "kube_scale_live" {
   }
 
   cluster_name = terraform.workspace
-  role_arn     
+  role_arn = "arn:aws:iam::754256621582:role/github-actions-kube-scale"
+}
