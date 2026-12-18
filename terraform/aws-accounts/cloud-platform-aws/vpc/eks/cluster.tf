@@ -418,7 +418,7 @@ module "aws_eks_addons" {
 # GitHub Actions Permissions #
 ##############################
 module "kube_scale_live" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-aws-sso//modules/github-actions-cluster-permissions?ref=kube-scale-cluster-access"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-aws-sso//modules/github-actions-cluster-permissions?ref=1.13.0"
 
   providers = {
     kubernetes = kubernetes
