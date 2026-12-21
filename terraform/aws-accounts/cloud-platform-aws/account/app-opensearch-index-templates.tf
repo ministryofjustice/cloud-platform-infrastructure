@@ -167,3 +167,85 @@ resource "opensearch_index_template" "manager_ipamd" {
 }
 EOF
 }
+
+# Envoy index template
+
+resource "opensearch_index_template" "live_default_envoy_gateway" {
+  provider = opensearch.app_logs
+  name     = "live_default_envoy_gateway"
+  body     = <<EOF
+{
+  "index_patterns": [
+    "live_default_envoy_gateway-*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "number_of_shards": "20",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+EOF
+}
+
+resource "opensearch_index_template" "live_default_non_prod_envoy_gateway" {
+  provider = opensearch.app_logs
+  name     = "live_default_non_prod_envoy_gateway"
+  body     = <<EOF
+{
+  "index_patterns": [
+    "live_default_non_prod_envoy_gateway-*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "number_of_shards": "20",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+EOF
+}
+
+resource "opensearch_index_template" "live_internal_envoy_gateway" {
+  provider = opensearch.app_logs
+  name     = "live_internal_envoy_gateway"
+  body     = <<EOF
+{
+  "index_patterns": [
+    "live_internal_envoy_gateway-*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "number_of_shards": "20",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+EOF
+}
+
+resource "opensearch_index_template" "live_internal_non_prod_envoy_gateway" {
+  provider = opensearch.app_logs
+  name     = "live_internal_non_prod_envoy_gateway"
+  body     = <<EOF
+{
+  "index_patterns": [
+    "live_internal_non_prod_envoy_gateway-*"
+  ],
+  "template": {
+    "settings": {
+      "index": {
+        "number_of_shards": "20",
+        "number_of_replicas": "1"
+      }
+    }
+  }
+}
+EOF
+}
