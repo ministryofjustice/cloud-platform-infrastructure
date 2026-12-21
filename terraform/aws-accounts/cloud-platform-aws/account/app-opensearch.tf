@@ -274,7 +274,6 @@ resource "elasticsearch_opensearch_roles_mapping" "security_manager_app_logs" {
 
   users = [
     "arn:aws:iam::754256621582:user/cloud-platform/manager-concourse",
-    "arn:aws:iam::754256621582:user/SteveWilliams",
     "arn:aws:iam::754256621582:user/SabluMiah",
     "arn:aws:iam::754256621582:user/TomSmith",
     "arn:aws:iam::754256621582:user/KyTruong"
@@ -407,7 +406,7 @@ resource "elasticsearch_opensearch_role" "all_org_members_app_logs" {
   }
 
   index_permissions {
-    index_patterns  = ["live_kubernetes_cluster-*"]
+    index_patterns  = ["live_kubernetes_cluster-*", "live_default_envoy_gateway-*", "live_default_non_prod_envoy_gateway-*", "live_internal_envoy_gateway-*", "live_internal_non_prod_envoy_gateway-*"]
     allowed_actions = ["read", "search", "data_access", "indices:monitor/settings/get"]
 
     document_level_security = "{\"terms\": { \"github_teams.keyword\": [$${user.roles}]}}"
