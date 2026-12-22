@@ -35,7 +35,7 @@ resource "null_resource" "gateway_default_eip_release_wait" {
 }
 
 module "gateway_api_default" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-gateway-api?ref=1.1.1"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-gateway-api?ref=1.2.0"
 
   gateway_name        = "default"
   cluster_base_domain = data.terraform_remote_state.cluster.outputs.cluster_domain_name
