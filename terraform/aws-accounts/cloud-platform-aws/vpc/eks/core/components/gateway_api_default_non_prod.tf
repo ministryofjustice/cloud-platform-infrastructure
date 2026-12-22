@@ -8,7 +8,7 @@ resource "aws_eip" "gateway_default_non_prod" {
 }
 
 module "gateway_api_default_non_prod" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-gateway-api?ref=1.1.1"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-gateway-api?ref=1.2.0"
   count  = terraform.workspace == "live" ? 1 : 0
 
   gateway_name        = "default-non-prod"
