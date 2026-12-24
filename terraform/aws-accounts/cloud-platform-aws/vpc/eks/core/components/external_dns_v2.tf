@@ -1,5 +1,5 @@
 module "external_dns_v2" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-external-dns-v2?ref=1.0.1"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-external-dns-v2?ref=1.1.0"
 
   cluster_domain_name = data.terraform_remote_state.cluster.outputs.cluster_domain_name
   hostzones           = lookup(local.hostzones, terraform.workspace, local.hostzones["default"])
